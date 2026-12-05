@@ -1,48 +1,33 @@
 import random
 
-# Taking Inputs from the player
-lower_limit = int(input("Enter Lower bound:- "))
 
-upper_limit = int(input("Enter Upper bound:- "))
+def read_number(prompt):
+    while True:
+        try:
+            return int(input(prompt))
+        except ValueError:
+            print("Please enter a whole number.")
 
-# To check if the choosen range is too small
-if upper_limit-lower_limit<5:
-	print("It's super easy, Choose the values with the difference more than 5")
-	quit()
 
-# Defining a function to guess the number
 def guessGame(lower_limit, upper_limit):
-	# generating random number between
-	# the lower and upper limits
-	x = random.randint(lower_limit, upper_limit)
-	# To define the number of chances the player is having
-	# To count the number of guesses.
-	# count = 0
-	y=5
-	print("you have ", y, "Chances to guess the number")
-	for count in range(y):
-		count += 1
+    answer = random.randint(lower_limit, upper_limit)
+    chances = 5
+    print(f"You have {chances} chances to guess the number.")
+    for attempt in range(1, chances + 1):
+        guess = read_number("Guess a number: ")
+        if guess == answer:
+            print(f"Correct! You guessed the number on attempt {attempt}.")
+            return answer
+        print("Too low." if guess < answer else "Too high.")
 
-		# taking guessing number as input
-		guess = int(input("Guess a number = "))
+    print(f"The number was {answer}.")
+    return answer
 
-		# Condition testing
-		if x == guess:
-			print("You have choosen the right number in ",
-				  count, " attempts")
-			# To break the loop when the number choosen is correct
-			break
-			return x
-		elif x > guess:
-			print("Your guess is smaller than the exact number\n")
-		elif x < guess:
-			print("Your guess is higher than the exact number\n")
 
-	# When the player fails to guess the right number,
-	if count >= y:
-		print("\nThe number is %d" % x)
-		return x
-
-# calling the function and passing the values to it
-res=guessGame(lower_limit, upper_limit)
-
+if __name__ == "__main__":
+    lower_limit = read_number("Enter the lower bound: ")
+    upper_limit = read_number("Enter the upper bound: ")
+    if upper_limit - lower_limit < 5:
+        print("Choose bounds at least 5 apart.")
+    else:
+        guessGame(lower_limit, upper_limit)
